@@ -1,4 +1,5 @@
 import { MotionConfig } from "framer-motion";
+import PurchaseNotifications from "@/components/PurchaseNotifications";
 import { Audience } from "./audience";
 import { Closing } from "./closing";
 import { Faq } from "./faq";
@@ -33,6 +34,7 @@ export function LandingPage() {
         </main>
         <Footer />
         <MobileCta />
+        <PurchaseNotifications />
       </MotionConfig>
     </OfferProvider>
   );

@@ -5,6 +5,13 @@ export const IMAGES = {
 
 export const PRODUCT_NAME = "Parei a Caneta: e Agora?";
 
+export const PURCHASE_NOTIFICATION_DEMO = {
+  platformName: "Eduzz",
+  icon: "/eduzz-icon.png",
+  disclosure: "Demonstração · dados fictícios",
+  closeLabel: "Fechar notificação",
+} as const;
+
 export const HERO_BULLETS = [
   "Uma tarefa de 5 a 15 minutos por dia",
   "Comida brasileira, barata e de verdade",
