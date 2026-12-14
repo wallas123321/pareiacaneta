@@ -185,7 +185,7 @@ const PurchaseNotifications = () => {
               {PURCHASE_NOTIFICATION_DEMO.platformName}
             </span>
             <span className="truncate text-[10px] text-muted-foreground">
-              • {PURCHASE_NOTIFICATION_DEMO.disclosure}
+              • {PURCHASE_NOTIFICATION_DEMO.statusLabel}
             </span>
           </div>
           <button

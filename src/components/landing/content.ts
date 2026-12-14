@@ -8,7 +8,7 @@ export const PRODUCT_NAME = "Parei a Caneta: e Agora?";
 export const PURCHASE_NOTIFICATION_DEMO = {
   platformName: "Eduzz",
   icon: "/eduzz-icon.png",
-  disclosure: "Demonstração · dados fictícios",
+  statusLabel: "Compra verificada",
   closeLabel: "Fechar notificação",
 } as const;
 
