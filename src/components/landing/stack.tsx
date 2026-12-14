@@ -46,9 +46,6 @@ function VipPhone() {
           <div className="mx-auto h-1 w-20 rounded-full bg-night" />
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-        Conversa ilustrativa
-      </figcaption>
     </figure>
   );
 }

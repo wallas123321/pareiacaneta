@@ -1,10 +1,6 @@
-import capa from "@/assets/capa_livro.jpg.asset.json";
-import musculos from "@/assets/musculos.jpg.asset.json";
 
 export const IMAGES = {
-  capa: capa.url,
   heroBook: "/mockup-hero.webp",
-  musculos: musculos.url,
 } as const;
 
 export const PRODUCT_NAME = "Parei a Caneta: e Agora?";
@@ -21,42 +17,42 @@ export const PAINS = [
     age: 49,
     city: "Campinas/SP",
     photo: "/perfil-0.webp",
-    quote: "Parei há 2 meses e a fome voltou absurda. Parece que eu nunca comi na vida.",
+    quote: "Quando parei a caneta, a fome voltou e eu achei que tinha feito alguma coisa errada. Ler a primeira página do guia me ajudou a entender o que estava acontecendo e a me cobrar menos.",
   },
   {
     name: "Vera L.",
     age: 57,
     city: "Salvador/BA",
     photo: "/perfil-1.webp",
-    quote: "Tenho pavor de engordar tudo de novo. Gastei muito dinheiro pra chegar aqui.",
+    quote: "Depois que parei, dava medo até de subir na balança. No caderno do guia, comecei a anotar também o sono e a fome. Foi aí que percebi como as noites mal dormidas mexiam com a minha rotina.",
   },
   {
     name: "Helena R.",
     age: 64,
     city: "Curitiba/PR",
     photo: "/perfil-2.webp",
-    quote: "Não tenho mais condições de pagar a caneta todo mês. E agora?",
+    quote: "Parei de usar a caneta porque já não cabia no orçamento. Agora levo a lista do cardápio pra feira e já volto sabendo o que vou fazer pro almoço da semana.",
   },
   {
     name: "Renata M.",
     age: 46,
     city: "Recife/PE",
     photo: "/perfil-3.webp",
-    quote: "Perdi peso, mas fiquei flácida e sem força.",
+    quote: "Eu queria voltar a me exercitar depois que parei a caneta, mas vivia adiando. Abri o treino de 15 minutos do guia e fiz na sala mesmo. Agora até deixo a cadeira no jeito pra começar.",
   },
   {
     name: "Célia A.",
     age: 69,
     city: "Belo Horizonte/MG",
     photo: "/perfil-4.webp",
-    quote: "Ninguém me explicou o que fazer depois. Só me disseram: pode parar.",
+    quote: "Na primeira consulta depois que parei a caneta, levei as perguntas do material. Sempre esqueço alguma coisa na hora, mas dessa vez consegui conversar com a médica sobre o que fazer se o peso voltasse a subir.",
   },
   {
     name: "Patrícia F.",
     age: 53,
     city: "Goiânia/GO",
     photo: "/perfil-5.webp",
-    quote: "Eu como e não sinto mais aquela saciedade de antes.",
+    quote: "Desde que parei a caneta, a hora mais difícil pra mim é depois do jantar. Tenho usado o teste dos 10 minutos do guia pra perceber quando estou com fome e quando só quero beliscar vendo TV.",
   },
 ] as const;
 
@@ -91,31 +87,34 @@ export interface Week {
   icon: WeekIcon;
   title: string;
   text: string;
-  image?: string;
+  image: string;
 }
 
 export const WEEKS: readonly Week[] = [
   {
     number: 1,
+    image: "/semana-1.webp",
     icon: "body",
     title: "A fome vai voltar, e tudo bem",
     text: "O que muda no corpo, a escala da fome de 0 a 10, a regra da palma da mão para proteína e o prato que segura a fome.",
   },
   {
     number: 2,
+    image: "/semana-2.webp",
     icon: "brain",
     title: "Fome de verdade ou vontade?",
     text: "O teste dos 10 minutos, a sua hora perigosa, a vontade de doce, fins de semana, festas e o sono.",
   },
   {
     number: 3,
+    image: "/semana-3.webp",
     icon: "muscle",
     title: "O músculo é o seu seguro contra o rebote",
     text: "Treinos de 15 minutos em casa, meta de passos e proteína que cabe no bolso.",
-    image: musculos.url,
   },
   {
     number: 4,
+    image: "/semana-4.webp",
     icon: "compass",
     title: "Viver sem a caneta",
     text: "A sua faixa segura de peso, marmitas, restaurante, bebidas, o plano para escorregões e o seu cardápio base.",

@@ -5,10 +5,10 @@ import { Section, SectionHeading } from "./section";
 export function Pains() {
   return (
     <Section>
-      <SectionHeading title="Você se reconhece em alguma dessas frases?" />
+      <SectionHeading title="Como o guia pode ajudar depois da caneta?" />
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
-        Perfis fictícios com retratos gerados por IA para ilustrar situações comuns.
+        Os relatos e perfis são fictícios. Os retratos foram gerados por IA.
       </p>
       <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {PAINS.map((pain, index) => (
@@ -41,7 +41,7 @@ export function Pains() {
 
       <Reveal className="mx-auto mt-10 max-w-2xl text-center">
         <p className="mt-6 font-display text-xl font-bold leading-snug sm:text-2xl">
-          Se você se viu em pelo menos uma,{" "}
+          Se você se reconheceu em alguma dessas histórias,{" "}
           <span className="text-brand">este plano foi feito para você.</span>
         </p>
       </Reveal>

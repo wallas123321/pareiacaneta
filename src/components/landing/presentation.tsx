@@ -15,16 +15,14 @@ function WeekCard({ week }: { week: Week }) {
 
   return (
     <article className="relative h-full overflow-hidden rounded-3xl bg-card p-6 shadow-soft sm:p-7">
-      {week.image ? (
-        <img
-          src={week.image}
-          alt="Ilustração 3D dos músculos do corpo humano"
-          loading="lazy"
-          width={1920}
-          height={1080}
-          className="-mx-6 -mt-6 mb-5 h-40 w-[calc(100%+3rem)] max-w-none object-cover object-[60%_25%] sm:-mx-7 sm:-mt-7 sm:w-[calc(100%+3.5rem)]"
-        />
-      ) : null}
+      <img
+        src={week.image}
+        alt=""
+        loading="lazy"
+        width={876}
+        height={430}
+        className="-mx-6 -mt-6 mb-5 h-auto w-[calc(100%+3rem)] max-w-none sm:-mx-7 sm:-mt-7 sm:w-[calc(100%+3.5rem)]"
+      />
       <div className="flex items-center gap-3">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-night text-teal">
           <Icon className="size-6" aria-hidden />
@@ -45,12 +43,12 @@ export function Presentation() {
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <Reveal className="flex justify-center">
           <img
-            src={IMAGES.capa}
+            src={IMAGES.heroBook}
             alt={`Capa do livro ${PRODUCT_NAME}`}
             loading="lazy"
-            width={909}
-            height={1287}
-            className="h-auto w-[70%] max-w-xs rounded-2xl shadow-teal-glow lg:w-full lg:max-w-sm"
+            width={970}
+            height={1326}
+            className="h-auto w-[70%] max-w-xs drop-shadow-xl lg:w-full lg:max-w-sm"
           />
         </Reveal>
         <Reveal className="min-w-0 text-center lg:text-left">
