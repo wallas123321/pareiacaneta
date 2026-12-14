@@ -63,29 +63,23 @@ export const PAINS = [
   },
 ] as const;
 
-export interface StudyStat {
-  value: number;
-  suffix: string;
-  text: string;
-}
-
-export const STUDIES: readonly StudyStat[] = [
+export const STUDIES = [
   {
-    value: 14,
-    suffix: "%",
-    text: "do peso voltou em 1 ano para quem trocou a caneta por placebo no estudo SURMOUNT-4 (JAMA, 2024)",
+    title: "A fome pode aumentar",
+    image: "/estudo-1.webp",
+    text: "A caneta ajuda a controlar o apetite. Quando você para de usar, pode sentir fome mais cedo entre as refeições.",
   },
   {
-    value: 2,
-    suffix: "/3",
-    text: "do peso perdido voltaram 1 ano depois de parar a semaglutida no estudo STEP 1",
+    title: "O peso pode voltar",
+    image: "/estudo-2.webp",
+    text: "Nos estudos, quem parou de usar a caneta recuperou, em média, parte do peso que tinha perdido.",
   },
   {
-    value: 1,
-    suffix: "/4",
-    text: "do peso que sai com a caneta pode ser massa magra, que inclui músculo",
+    title: "Os músculos também precisam de atenção",
+    image: "/estudo-3.webp",
+    text: "Ao emagrecer, você pode perder gordura e também um pouco de músculo. Exercícios de força ajudam a preservar os músculos.",
   },
-];
+] as const;
 
 export type WeekIcon = "body" | "brain" | "muscle" | "compass";
 

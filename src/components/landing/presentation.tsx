@@ -1,5 +1,7 @@
-import { Brain, Compass, Dumbbell, PersonStanding, type LucideIcon } from "lucide-react";
-import { IMAGES, PRODUCT_NAME, WEEKS, type Week, type WeekIcon } from "./content";
+import { useState } from "react";
+import { PageLightbox } from "./page-lightbox";
+import { ZoomIn, Brain, Compass, Dumbbell, PersonStanding, type LucideIcon } from "lucide-react";
+import { INSIDE_PAGES, IMAGES, PRODUCT_NAME, WEEKS, type Week, type WeekIcon } from "./content";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
 
@@ -10,19 +12,27 @@ const ICONS: Record<WeekIcon, LucideIcon> = {
   compass: Compass,
 };
 
-function WeekCard({ week }: { week: Week }) {
+function WeekCard({ week, onOpen }: { week: Week; onOpen: () => void }) {
   const Icon = ICONS[week.icon];
 
   return (
     <article className="relative h-full overflow-hidden rounded-3xl bg-card p-6 shadow-soft sm:p-7">
-      <img
-        src={week.image}
-        alt=""
-        loading="lazy"
-        width={876}
-        height={430}
-        className="-mx-6 -mt-6 mb-5 h-auto w-[calc(100%+3rem)] max-w-none sm:-mx-7 sm:-mt-7 sm:w-[calc(100%+3.5rem)]"
-      />
+      <button
+        type="button"
+        onClick={onOpen}
+        className="group mb-5 block w-full cursor-zoom-in rounded-xl border border-border bg-white p-2 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <img
+          src={week.image}
+          alt=""
+          loading="lazy"
+          className="aspect-[2.4] w-full object-contain"
+        />
+        <span className="flex items-center justify-center gap-2 pt-2 pb-1 text-sm font-semibold text-brand">
+          <ZoomIn size={17} />
+          Ver página completa<span className="sr-only"> da semana {week.number}</span>
+        </span>
+      </button>
       <div className="flex items-center gap-3">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-night text-teal">
           <Icon className="size-6" aria-hidden />
@@ -38,6 +48,7 @@ function WeekCard({ week }: { week: Week }) {
 }
 
 export function Presentation() {
+  const [page, setPage] = useState<number | null>(null);
   return (
     <Section>
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
@@ -70,11 +81,12 @@ export function Presentation() {
         {WEEKS.map((week, index) => (
           <li key={week.number}>
             <Reveal delay={(index % 2) * 0.08} className="h-full">
-              <WeekCard week={week} />
+              <WeekCard week={week} onOpen={() => setPage(index)} />
             </Reveal>
           </li>
         ))}
       </ol>
+      <PageLightbox pages={INSIDE_PAGES} index={page} onIndexChange={setPage} />
     </Section>
   );
 }
