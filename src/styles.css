@@ -288,3 +288,8 @@
     display: none;
   }
 }
+
+/* Selo "Edit with Lovable" injetado na publicação: escondido em qualquer estado. */
+#lovable-badge {
+  display: none !important;
+}
