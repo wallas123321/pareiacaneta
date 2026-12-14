@@ -8,7 +8,7 @@ const endMs = new Date(END).getTime();
 describe("oferta de lançamento", () => {
   it("usa o prazo de 24 horas e o link de compra combinados", () => {
     expect(DURACAO_LANCAMENTO_MS).toBe(86_400_000);
-    expect(LINK_CHECKOUT).toBe("https://chk.eduzz.com/ponrtcz3");
+    expect(LINK_CHECKOUT).toBe("https://sun.eduzz.com/D0R858Z69Y");
   });
 
   it("mostra R$ 37 e conta o tempo restante antes do fim", () => {
