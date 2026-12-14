@@ -1,21 +1,9 @@
 import capa from "@/assets/capa_livro.jpg.asset.json";
-import bonus1 from "@/assets/bonus1.jpg.asset.json";
-import bonus2 from "@/assets/bonus2.jpg.asset.json";
-import bonus3 from "@/assets/bonus3.jpg.asset.json";
-import bonus4 from "@/assets/bonus4.jpg.asset.json";
-import bonus5 from "@/assets/bonus5.jpg.asset.json";
-import bonus6 from "@/assets/bonus6.jpg.asset.json";
-import bonusVip from "@/assets/bonus_vip.jpg.asset.json";
-import heroCorpo from "@/assets/hero_corpo.jpg.asset.json";
 import musculos from "@/assets/musculos.jpg.asset.json";
-import pagDia1 from "@/assets/pag_dia1.jpg.asset.json";
-import pagCardapio from "@/assets/pag_cardapio.jpg.asset.json";
-import pagTreinos from "@/assets/pag_treinos.jpg.asset.json";
-import pagCaderno from "@/assets/pag_caderno.jpg.asset.json";
 
 export const IMAGES = {
   capa: capa.url,
-  heroCorpo: heroCorpo.url,
+  heroBook: "/mockup-hero.webp",
   musculos: musculos.url,
 } as const;
 
@@ -28,12 +16,48 @@ export const HERO_BULLETS = [
 ] as const;
 
 export const PAINS = [
-  "Parei há 2 meses e a fome voltou absurda. Parece que eu nunca comi na vida.",
-  "Tenho pavor de engordar tudo de novo. Gastei muito dinheiro pra chegar aqui.",
-  "Não tenho mais condições de pagar a caneta todo mês. E agora?",
-  "Perdi peso, mas fiquei flácida e sem força.",
-  "Ninguém me explicou o que fazer depois. Só me disseram: pode parar.",
-  "Eu como e não sinto mais aquela saciedade de antes.",
+  {
+    name: "Márcia S.",
+    age: 49,
+    city: "Campinas/SP",
+    photo: "/perfil-0.webp",
+    quote: "Parei há 2 meses e a fome voltou absurda. Parece que eu nunca comi na vida.",
+  },
+  {
+    name: "Vera L.",
+    age: 57,
+    city: "Salvador/BA",
+    photo: "/perfil-1.webp",
+    quote: "Tenho pavor de engordar tudo de novo. Gastei muito dinheiro pra chegar aqui.",
+  },
+  {
+    name: "Helena R.",
+    age: 64,
+    city: "Curitiba/PR",
+    photo: "/perfil-2.webp",
+    quote: "Não tenho mais condições de pagar a caneta todo mês. E agora?",
+  },
+  {
+    name: "Renata M.",
+    age: 46,
+    city: "Recife/PE",
+    photo: "/perfil-3.webp",
+    quote: "Perdi peso, mas fiquei flácida e sem força.",
+  },
+  {
+    name: "Célia A.",
+    age: 69,
+    city: "Belo Horizonte/MG",
+    photo: "/perfil-4.webp",
+    quote: "Ninguém me explicou o que fazer depois. Só me disseram: pode parar.",
+  },
+  {
+    name: "Patrícia F.",
+    age: 53,
+    city: "Goiânia/GO",
+    photo: "/perfil-5.webp",
+    quote: "Eu como e não sinto mais aquela saciedade de antes.",
+  },
 ] as const;
 
 export interface StudyStat {
@@ -106,32 +130,31 @@ export interface InsidePage {
 
 export const INSIDE_PAGES: readonly InsidePage[] = [
   {
-    src: pagDia1.url,
-    caption: "Uma página por dia, com tarefa para marcar",
-    alt: "Página do Dia 1 do livro: por que a fome volta quando a caneta sai, com a tarefa do dia",
+    src: "/livro-6.webp",
+    caption: "Por que a fome volta após parar a caneta",
+    alt: "Dia 1 do plano — Por que a fome volta após parar a caneta",
   },
   {
-    src: pagCardapio.url,
-    caption: "Cardápio de 21 dias com lista de compras",
-    alt: "Página do cardápio de transição: como usar e a tabela da Semana 1",
+    src: "/livro-14.webp",
+    caption: "Fome ou vontade de comer? O teste dos 10 minutos",
+    alt: "Dia 8 do plano — Fome ou vontade de comer? O teste dos 10 minutos",
   },
   {
-    src: pagTreinos.url,
-    caption: "Treinos ilustrados de 15 minutos",
-    alt: "Página dos treinos B e C, com ilustrações e tabela de exercícios",
+    src: "/livro-23.webp",
+    caption: "Treino de 15 minutos em casa, sem equipamentos",
+    alt: "Dia 16 do plano — Treino de 15 minutos em casa, sem equipamentos",
   },
   {
-    src: pagCaderno.url,
-    caption: "Caderno para acompanhar a sua evolução",
-    alt: "Página do caderno de acompanhamento, com campos de peso, fome, água e sono",
+    src: "/livro-32.webp",
+    caption: "Como montar o prato ao comer fora",
+    alt: "Dia 24 do plano — Como montar o prato ao comer fora",
   },
 ];
 
-export interface StackItem {
+export type StackItem = ({ image: string; chat?: false } | { chat: true }) & {
   tag: string;
   title: string;
   text: string;
-  image: string;
   /** selo que só vale durante o lançamento */
   launchBadge?: string;
   highlight?: boolean;
@@ -144,7 +167,7 @@ export const STACK: readonly StackItem[] = [
     tag: "Livro principal",
     title: "Parei a Caneta: e Agora? (40 páginas)",
     text: "O plano completo de 30 dias.",
-    image: capa.url,
+    image: IMAGES.heroBook,
     highlight: true,
     wide: true,
   },
@@ -152,52 +175,56 @@ export const STACK: readonly StackItem[] = [
     tag: "Bônus 1",
     title: "E depois dos 30 dias?",
     text: "Guia de manutenção para os próximos 6 meses.",
-    image: bonus1.url,
+    image: "/bonus-1.webp",
+    launchBadge: "Só para os primeiros",
   },
   {
     tag: "Bônus 2",
     title: "Cardápio de transição de 21 dias",
     text: "Comida brasileira e barata, listas de compras e 6 receitas.",
-    image: bonus2.url,
-    launchBadge: "SÓ NO LANÇAMENTO",
+    image: "/bonus-2.webp",
+    launchBadge: "Só para os primeiros",
   },
   {
     tag: "Bônus 3",
     title: "Kit Enjoo e Intestino",
     text: "O que comer nos dias ruins e os sinais de alerta.",
-    image: bonus3.url,
+    image: "/bonus-3.webp",
+    launchBadge: "Só para os primeiros",
   },
   {
     tag: "Bônus 4",
     title: "6 treinos de 15 minutos",
     text: "Em casa, sem equipamento, com versão para dor no joelho.",
-    image: bonus4.url,
-    launchBadge: "SÓ NO LANÇAMENTO",
+    image: "/bonus-4.webp",
+    launchBadge: "Só para os primeiros",
   },
   {
     tag: "Bônus 5",
     title: "Caderno de acompanhamento",
     text: "Para imprimir: peso, fome, água, sono e check-ins.",
-    image: bonus5.url,
+    image: "/bonus-5.webp",
+    launchBadge: "Só para os primeiros",
   },
   {
     tag: "Bônus 6",
     title: "Perguntas para levar ao médico",
     text: "Antes de parar, durante a retirada e se o peso voltar.",
-    image: bonus6.url,
+    image: "/bonus-6.webp",
+    launchBadge: "Só para os primeiros",
   },
   {
     tag: "Bônus VIP",
     title: "Grupo VIP no WhatsApp",
     text: "Troca de dicas e apoio com quem está na mesma fase.",
-    image: bonusVip.url,
+    chat: true,
     launchBadge: "SÓ PARA OS PRIMEIROS",
     wide: true,
   },
 ];
 
 export const SCARCITY_TEXT =
-  "O Cardápio de 21 dias, os 6 Treinos e o acesso ao Grupo VIP no WhatsApp são presentes do lançamento: saem da oferta quando o cronômetro zerar.";
+  "Os 6 bônus e o acesso ao Grupo VIP no WhatsApp são para os primeiros compradores e saem da oferta quando o cronômetro zerar.";
 
 export const FOR_WHOM = [
   "Quem parou e sente a fome voltando",
@@ -260,3 +287,9 @@ export const FAQ: readonly FaqItem[] = [
 
 export const DISCLAIMER =
   "Conteúdo educativo, baseado em recomendações de nutricionistas e em estudos científicos. Não indica, não prescreve e não substitui medicamento, consulta ou tratamento médico. Não comece, mude ou interrompa um tratamento sem falar com o seu médico. Os resultados variam de pessoa para pessoa. Material independente, sem vínculo com fabricantes. Mounjaro®, Ozempic® e Wegovy® são marcas de seus respectivos donos.";
+
+export const VIP_CHAT = [
+  { name: "Ana", text: "Alguma ideia de lanche pra levar ao trabalho?" },
+  { name: "", text: "Levei banana e aveia hoje. Foi bem prático!" },
+  { name: "Lu", text: "Boa! Vamos trocar mais ideias amanhã?" },
+];

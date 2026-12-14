@@ -7,16 +7,6 @@ import { TrustRow } from "./trust-row";
 export function Hero() {
   return (
     <section id={HERO_ID} className="dark relative overflow-hidden bg-night-radial px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-16">
-      <img
-        src={IMAGES.heroCorpo}
-        alt=""
-        aria-hidden
-        fetchPriority="high"
-        width={1920}
-        height={1080}
-        className="mask-hero pointer-events-none absolute inset-0 h-full w-full object-cover object-[60%_20%] opacity-40 lg:object-left-top lg:opacity-45"
-      />
-
       <div className="relative mx-auto w-full max-w-6xl lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-x-14">
         <div className="min-w-0 text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
           <p className="text-[0.7rem] font-bold uppercase leading-relaxed tracking-[0.2em] text-brand sm:text-sm">
@@ -33,13 +23,14 @@ export function Hero() {
         </div>
 
         <div className="my-10 flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:my-0">
-          <div className="animate-float w-[56%] max-w-[14rem] sm:max-w-xs lg:w-full lg:max-w-sm">
+          <div className="w-[64%] max-w-[14rem] sm:max-w-xs lg:w-full lg:max-w-sm">
             <img
-              src={IMAGES.capa}
+              src={IMAGES.heroBook}
               alt="Capa do livro Parei a Caneta: e Agora? — o plano de 30 dias contra o efeito rebote"
-              width={909}
-              height={1287}
-              className="book-tilt h-auto w-full rounded-r-xl rounded-l-sm"
+              fetchPriority="high"
+              width={970}
+              height={1326}
+              className="h-auto w-full drop-shadow-2xl"
             />
           </div>
         </div>

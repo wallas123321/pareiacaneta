@@ -7,7 +7,6 @@ export const EXPIRED_TEXT = "O preço de lançamento terminou";
 
 function units(offer: OfferView) {
   return [
-    { label: "dias", value: offer.days },
     { label: "horas", value: offer.hours },
     { label: "min", value: offer.minutes },
     { label: "seg", value: offer.seconds },
@@ -57,8 +56,8 @@ export function MiniCountdown({ className, ...props }: ComponentProps<"span">) {
   if (offer.expired) return null;
 
   const text = offer.live
-    ? `${offer.days}d ${pad2(offer.hours)}:${pad2(offer.minutes)}:${pad2(offer.seconds)}`
-    : "--d --:--:--";
+    ? `${pad2(offer.hours)}:${pad2(offer.minutes)}:${pad2(offer.seconds)}`
+    : "--:--:--";
 
   return (
     <span

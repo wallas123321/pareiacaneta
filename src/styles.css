@@ -265,10 +265,6 @@
   box-shadow: var(--shadow-gold);
 }
 
-@utility mask-hero {
-  mask-image: radial-gradient(90% 85% at 60% 35%, black 25%, transparent 78%);
-}
-
 @utility mask-fade-x {
   mask-image: linear-gradient(90deg, transparent, black 30%, black 70%, transparent);
 }
@@ -292,4 +288,39 @@
 /* Selo "Edit with Lovable" injetado na publicação: escondido em qualquer estado. */
 #lovable-badge {
   display: none !important;
+}
+
+.bonus-book {
+  container-type: inline-size;
+  position: relative;
+  margin: 0.65rem auto;
+  width: min(94%, 14rem);
+  aspect-ratio: 5 / 7;
+  background: linear-gradient(115deg, var(--night-soft), var(--night));
+  border-radius: 5% 2% 2% 5% / 3% 1% 1% 3%;
+  transform: perspective(850px) rotateY(-14deg) rotateZ(-2deg);
+  box-shadow: 0 2px 0 var(--night-deep), 4px 14px 20px color-mix(in srgb, var(--night) 22%, transparent);
+}
+.bonus-book img {
+  border-radius: 5% 2% 0 0;
+}
+.bonus-book::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 95%;
+  height: 4%;
+  transform-origin: bottom left;
+  transform: skewX(47deg) translateX(5%);
+  border-top: 3px solid var(--night);
+  border-radius: 4px 3px 0 0;
+  background: repeating-linear-gradient(#fffaf0 0 1px, #e5dfd2 1px 2px);
+}
+.bonus-book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--night-deep), var(--night-soft) 3%, var(--night-deep) 6%, #0006 7%, #fff3 8%, transparent 10%, transparent 99%, #fff4);
 }
