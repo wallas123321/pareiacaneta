@@ -50,7 +50,7 @@ export function Hero() {
           <div className="mt-9 flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
             <CtaButton label={CTA_PLANO} size="lg" />
             <p className="text-sm text-muted-foreground">
-              Acesso imediato · PDF no celular · Garantia de 7 dias
+              Garantia de 7 dias
             </p>
             <TrustRow className="lg:justify-start" />
           </div>

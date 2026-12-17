@@ -43,7 +43,7 @@ export function Closing() {
         <Countdown className="mt-9" caption="O preço de lançamento termina em" />
         <CtaButton label={CTA_SEM_ENGORDAR} size="xl" className="mt-8 sm:w-auto sm:px-12" />
         <p className="mt-4 text-sm text-muted-foreground">
-          Acesso imediato · PDF no celular · Garantia de 7 dias
+          Garantia de 7 dias
         </p>
       </Reveal>
     </Section>

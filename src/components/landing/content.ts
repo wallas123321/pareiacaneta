@@ -164,8 +164,8 @@ export type StackItem = ({ image: string; chat?: false } | { chat: true }) & {
 
 export const STACK: readonly StackItem[] = [
   {
-    tag: "Livro principal",
-    title: "Parei a Caneta: e Agora? (40 páginas)",
+    tag: "Plano de 30 dias",
+    title: "Parei a Caneta: e Agora?",
     text: "O plano completo de 30 dias.",
     image: IMAGES.heroBook,
     highlight: true,
@@ -202,7 +202,7 @@ export const STACK: readonly StackItem[] = [
   {
     tag: "Bônus 5",
     title: "Caderno de acompanhamento",
-    text: "Para imprimir: peso, fome, água, sono e check-ins.",
+    text: "Acompanhe peso, fome, água e sono.",
     image: "/bonus-5.webp",
     launchBadge: "Só para os primeiros",
   },
@@ -261,11 +261,6 @@ export const FAQ: readonly FaqItem[] = [
     question: "Funciona para Mounjaro, Ozempic e Wegovy?",
     answer:
       "Sim. O plano trata do que acontece quando qualquer caneta de GLP-1 sai do corpo: a fome que volta, o músculo e os hábitos.",
-  },
-  {
-    question: "Como recebo o material?",
-    answer:
-      "Logo após a confirmação do pagamento, por e-mail e na área de membros da Eduzz. São PDFs para ler no celular, no computador ou imprimir.",
   },
   {
     question: "Preciso de academia ou comida cara?",
